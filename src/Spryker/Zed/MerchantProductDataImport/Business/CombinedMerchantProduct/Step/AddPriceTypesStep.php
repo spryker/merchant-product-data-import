@@ -25,11 +25,6 @@ class AddPriceTypesStep implements DataImportStepInterface
      */
     protected static array $priceTypes = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $dataSet[static::KEY_PRICE_TYPES] = $this->getPriceTypeNameToIdMap();

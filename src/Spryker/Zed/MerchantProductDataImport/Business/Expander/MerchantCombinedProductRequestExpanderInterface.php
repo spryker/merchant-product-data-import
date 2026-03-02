@@ -11,11 +11,6 @@ use Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer;
 
 interface MerchantCombinedProductRequestExpanderInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer
-     */
     public function expand(
         DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
     ): DataImportMerchantFileCollectionRequestTransfer;

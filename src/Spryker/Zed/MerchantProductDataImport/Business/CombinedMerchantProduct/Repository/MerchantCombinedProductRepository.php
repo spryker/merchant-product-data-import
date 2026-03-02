@@ -49,11 +49,6 @@ class MerchantCombinedProductRepository implements MerchantCombinedProductReposi
      */
     protected static array $urlAvailable = [];
 
-    /**
-     * @param \Orm\Zed\Product\Persistence\SpyProductAbstract $productAbstractEntity
-     *
-     * @return void
-     */
     public function addProductAbstract(SpyProductAbstract $productAbstractEntity): void
     {
         static::$resolvedAbstractProducts[$productAbstractEntity->getSku()] = [
@@ -61,12 +56,6 @@ class MerchantCombinedProductRepository implements MerchantCombinedProductReposi
         ];
     }
 
-    /**
-     * @param \Orm\Zed\Product\Persistence\SpyProduct $productEntity
-     * @param string|null $abstractSku
-     *
-     * @return void
-     */
     public function addProductConcrete(SpyProduct $productEntity, ?string $abstractSku = null): void
     {
         static::$resolvedProducts[$productEntity->getSku()] = [
@@ -75,11 +64,6 @@ class MerchantCombinedProductRepository implements MerchantCombinedProductReposi
         ];
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return int
-     */
     public function getIdProductBySku(string $sku): int
     {
         if (!isset(static::$resolvedProducts[$sku])) {
@@ -89,11 +73,6 @@ class MerchantCombinedProductRepository implements MerchantCombinedProductReposi
         return static::$resolvedProducts[$sku][static::ID_PRODUCT];
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return int
-     */
     public function getIdProductAbstractByAbstractSku(string $sku): int
     {
         if (!isset(static::$resolvedAbstractProducts[$sku])) {
@@ -103,11 +82,6 @@ class MerchantCombinedProductRepository implements MerchantCombinedProductReposi
         return static::$resolvedAbstractProducts[$sku][static::ID_PRODUCT_ABSTRACT];
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return string
-     */
     public function getAbstractSkuByConcreteSku(string $sku): string
     {
         if (!isset(static::$resolvedProducts[$sku])) {
@@ -117,11 +91,6 @@ class MerchantCombinedProductRepository implements MerchantCombinedProductReposi
         return static::$resolvedProducts[$sku][static::ABSTRACT_SKU];
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return int|null
-     */
     public function findIdProductAbstractByAbstractSku(string $sku): ?int
     {
         try {
@@ -131,11 +100,6 @@ class MerchantCombinedProductRepository implements MerchantCombinedProductReposi
         }
     }
 
-    /**
-     * @param string $sku
-     *
-     * @return int|null
-     */
     public function findIdProductBySku(string $sku): ?int
     {
         try {
@@ -158,11 +122,6 @@ class MerchantCombinedProductRepository implements MerchantCombinedProductReposi
         return $productCollection->toArray();
     }
 
-    /**
-     * @param string $productUrl
-     *
-     * @return bool
-     */
     public function isProductUrlAvailable(string $productUrl): bool
     {
         if (isset(static::$urlAvailable[$productUrl])) {
@@ -178,11 +137,6 @@ class MerchantCombinedProductRepository implements MerchantCombinedProductReposi
         return static::$urlAvailable[$productUrl];
     }
 
-    /**
-     * @param string $productUrl
-     *
-     * @return void
-     */
     public function markProductUrlUnavailable(string $productUrl): void
     {
         static::$urlAvailable[$productUrl] = false;

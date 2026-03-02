@@ -11,9 +11,6 @@ use Spryker\Zed\DataImport\Business\Model\DataReader\CsvReader\CsvReaderConfigur
 
 class CsvAdapterReaderConfiguration extends CsvReaderConfiguration
 {
-    /**
-     * @return string
-     */
     public function getFileName(): string
     {
         return $this->dataImporterReaderConfigurationTransfer->getFileNameOrFail();

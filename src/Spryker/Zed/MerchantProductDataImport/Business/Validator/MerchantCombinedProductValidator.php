@@ -33,11 +33,6 @@ class MerchantCombinedProductValidator implements MerchantCombinedProductValidat
      */
     protected const PARAM_HEADER = '%header%';
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionResponseTransfer
-     */
     public function validateDataImportMerchantFileCollection(
         DataImportMerchantFileCollectionResponseTransfer $dataImportMerchantFileCollectionResponseTransfer
     ): DataImportMerchantFileCollectionResponseTransfer {

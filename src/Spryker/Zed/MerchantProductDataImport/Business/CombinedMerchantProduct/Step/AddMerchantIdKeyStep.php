@@ -49,11 +49,6 @@ class AddMerchantIdKeyStep implements DataImportStepInterface
         $dataSet[static::KEY_ID_MERCHANT] = $contextTransfer->getIdMerchant();
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return \Generated\Shared\Transfer\DataImporterConfigurationContextTransfer|null
-     */
     protected function getContextTransfer(DataSetInterface $dataSet): ?DataImporterConfigurationContextTransfer
     {
         return $dataSet[DataImporter::KEY_CONTEXT];

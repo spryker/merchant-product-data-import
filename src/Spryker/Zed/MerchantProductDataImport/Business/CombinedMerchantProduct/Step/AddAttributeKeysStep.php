@@ -26,11 +26,6 @@ class AddAttributeKeysStep implements DataImportStepInterface
      */
     protected array $attributeKeys = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->attributeKeys) {

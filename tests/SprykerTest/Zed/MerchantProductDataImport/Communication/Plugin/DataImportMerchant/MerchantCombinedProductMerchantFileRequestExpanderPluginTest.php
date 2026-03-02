@@ -35,9 +35,6 @@ class MerchantCombinedProductMerchantFileRequestExpanderPluginTest extends Unit
      */
     protected MerchantProductDataImportCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandSetsFileSystemNameForMerchantCombinedProductType(): void
     {
         // Arrange
@@ -58,9 +55,6 @@ class MerchantCombinedProductMerchantFileRequestExpanderPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExpandDoesNotSetFileSystemNameForOtherTypes(): void
     {
         // Arrange
@@ -81,9 +75,6 @@ class MerchantCombinedProductMerchantFileRequestExpanderPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testExpandHandlesMultipleFiles(): void
     {
         // Arrange
@@ -110,9 +101,6 @@ class MerchantCombinedProductMerchantFileRequestExpanderPluginTest extends Unit
         $this->assertNull($files[1]->getFileInfo()->getFileSystemName());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandHandlesEmptyCollection(): void
     {
         // Arrange
@@ -126,9 +114,6 @@ class MerchantCombinedProductMerchantFileRequestExpanderPluginTest extends Unit
         $this->assertCount(0, $dataImportMerchantFileCollectionRequestTransfer->getDataImportMerchantFiles());
     }
 
-    /**
-     * @return void
-     */
     public function testExpandRequiresFileInfoProperty(): void
     {
         // Assert
@@ -145,9 +130,6 @@ class MerchantCombinedProductMerchantFileRequestExpanderPluginTest extends Unit
         (new MerchantCombinedProductMerchantFileRequestExpanderPlugin())->expand($dataImportMerchantFileCollectionRequestTransfer);
     }
 
-    /**
-     * @return void
-     */
     public function testExpandRequiresImporterTypeProperty(): void
     {
         // Assert

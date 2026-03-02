@@ -37,11 +37,6 @@ class MerchantCombinedProductStockExtractorStep implements DataImportStepInterfa
      */
     public const KEY_IS_NEVER_OUT_OF_STOCK = 'is_never_out_of_stock';
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $merchantStocks = $dataSet[AddMerchantStockStep::KEY_MERCHANT_STOCKS];
@@ -88,13 +83,6 @@ class MerchantCombinedProductStockExtractorStep implements DataImportStepInterfa
         ];
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param string $keyPattern
-     * @param string $warehouseName
-     *
-     * @return mixed
-     */
     protected function getProductStockValue(
         DataSetInterface $dataSet,
         string $keyPattern,
@@ -109,13 +97,6 @@ class MerchantCombinedProductStockExtractorStep implements DataImportStepInterfa
         return $dataSet[$key];
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param string $keyPattern
-     * @param string $warehouseName
-     *
-     * @return bool
-     */
     protected function productStockKeyExists(
         DataSetInterface $dataSet,
         string $keyPattern,
@@ -147,12 +128,6 @@ class MerchantCombinedProductStockExtractorStep implements DataImportStepInterfa
         );
     }
 
-    /**
-     * @param string $keyPattern
-     * @param string $warehouseName
-     *
-     * @return string
-     */
     protected function buildProductStockKey(string $keyPattern, string $warehouseName): string
     {
         return strtr(
@@ -198,9 +173,6 @@ class MerchantCombinedProductStockExtractorStep implements DataImportStepInterfa
         }
     }
 
-    /**
-     * @return string
-     */
     protected function buildProductStockHeaderRegex(): string
     {
         $regexBase = strtr(MerchantCombinedProductDataSetInterface::KEY_PRODUCT_STOCK_WAREHOUSE_PROPERTY, [

@@ -75,11 +75,6 @@ use Spryker\Zed\Stock\Business\StockFacadeInterface;
  */
 class MerchantProductDataImportBusinessFactory extends DataImportBusinessFactory
 {
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer|null $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getMerchantProductDataImporter(
         ?DataImporterConfigurationTransfer $dataImporterConfigurationTransfer = null
     ): DataImporterInterface {
@@ -166,35 +161,21 @@ class MerchantProductDataImportBusinessFactory extends DataImportBusinessFactory
         return $dataImporter;
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantReferenceToIdMerchantStep(): DataImportStepInterface
     {
         return new MerchantReferenceToIdMerchantStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantProductAbstractWriterStep(): DataImportStepInterface
     {
         return new MerchantProductAbstractWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductAbstractSkuToIdProductAbstractStep(): DataImportStepInterface
     {
         return new ProductAbstractSkuToIdProductAbstractStep();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterConfigurationTransfer $dataImporterConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImporterInterface
-     */
     public function getCsvDataImporterContextAwareFromConfig(
         DataImporterConfigurationTransfer $dataImporterConfigurationTransfer
     ): DataImporterInterface {
@@ -203,11 +184,6 @@ class MerchantProductDataImportBusinessFactory extends DataImportBusinessFactory
         return $this->createDataImporter($dataImporterConfigurationTransfer->getImportTypeOrFail(), $csvReader);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImporterReaderConfigurationTransfer $dataImporterReaderConfigurationTransfer
-     *
-     * @return \Spryker\Zed\DataImport\Business\Model\DataReader\DataReaderInterface
-     */
     public function createCsvAdapterReaderFromConfig(
         DataImporterReaderConfigurationTransfer $dataImporterReaderConfigurationTransfer
     ): DataReaderInterface {
@@ -220,177 +196,111 @@ class MerchantProductDataImportBusinessFactory extends DataImportBusinessFactory
         return $this->createCsvAdapterReader($csvAdapterReaderConfiguration);
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAddMerchantIdStep(): DataImportStepInterface
     {
         return new AddMerchantIdKeyStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAssertAssignedProductTypeStep(): DataImportStepInterface
     {
         return new AssertAssignedProductTypeStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAssertRequiredProductAbstractStep(): DataImportStepInterface
     {
         return new AssertRequiredProductAbstractDataStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAssertRequiredProductStep(): DataImportStepInterface
     {
         return new AssertRequiredProductDataStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductAbstractMerchantOwnerCheckStep(): DataImportStepInterface
     {
         return new ProductAbstractMerchantOwnerCheckStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductMerchantOwnerCheckStep(): DataImportStepInterface
     {
         return new ProductMerchantOwnerCheckStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAddMerchantCombinedProductCategoryKeysStep(): DataImportStepInterface
     {
         return new AddProductCategoryKeysStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAddMerchantStockStep(): DataImportStepInterface
     {
         return new AddMerchantStockStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAddAttributeKeysStep(): DataImportStepInterface
     {
         return new AddAttributeKeysStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCategoryExtractorStep(): DataImportStepInterface
     {
         return new CategoryExtractorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCombinedProductStockExtractorStep(): DataImportStepInterface
     {
         return new MerchantCombinedProductStockExtractorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAddTaxSetIdStep(): DataImportStepInterface
     {
         return new AddTaxSetIdStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductLocalizedAttributeExtractorStep(): DataImportStepInterface
     {
         return new ProductLocalizedAttributeExtractorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAttributeExtractorStep(): DataImportStepInterface
     {
         return new AttributeExtractorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createLocalizedUrlExtractorStep(): DataImportStepInterface
     {
         return new LocalizedUrlExtractorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCombinedProductAbstractHydratorStep(): DataImportStepInterface
     {
         return new MerchantCombinedProductAbstractHydratorStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCombinedProductAbstractStoreHydratorStep(): DataImportStepInterface
     {
         return new MerchantCombinedProductAbstractStoreHydratorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCombinedProductConcreteHydratorStep(): DataImportStepInterface
     {
         return new MerchantCombinedProductConcreteHydratorStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createMerchantCombinedProductStockHydratorStep(): DataImportStepInterface
     {
         return new MerchantCombinedProductStockHydratorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductAbstractWriterStep(): DataImportStepInterface
     {
         return new ProductAbstractWriterStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductWriterStep(): DataImportStepInterface
     {
         return new ProductWriterStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductAbstractStoreWriterStep(): DataImportStepInterface
     {
         return new ProductAbstractStoreWriterStep($this->createMerchantCombinedProductRepository());
@@ -405,57 +315,36 @@ class MerchantProductDataImportBusinessFactory extends DataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAddCurrenciesStep(): DataImportStepInterface
     {
         return new AddCurrenciesStep($this->getStoreFacade());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createAddPriceTypesStep(): DataImportStepInterface
     {
         return new AddPriceTypesStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createPriceProductHydratorStep(): DataImportStepInterface
     {
         return new PriceProductHydratorStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createPriceProductWriterStep(): DataImportStepInterface
     {
         return new PriceProductWriterStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createCombinedMerchantProductAbstractWriterStep(): DataImportStepInterface
     {
         return new CombinedMerchantProductAbstractWriterStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductImageHydratorStep(): DataImportStepInterface
     {
         return new ProductImageHydratorStep();
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createProductImageWriterStep(): DataImportStepInterface
     {
         return new ProductImageWriterStep(
@@ -464,41 +353,26 @@ class MerchantProductDataImportBusinessFactory extends DataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\DataImport\Business\Model\DataImportStep\DataImportStepInterface
-     */
     public function createDefineProductExistenceStep(): DataImportStepInterface
     {
         return new DefineIsNewProductStep($this->createMerchantCombinedProductRepository());
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\ProductImageRepositoryInterface
-     */
     public function createProductImageRepository(): ProductImageRepositoryInterface
     {
         return new ProductImageRepository();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface
-     */
     public function createMerchantCombinedProductRepository(): MerchantCombinedProductRepositoryInterface
     {
         return new MerchantCombinedProductRepository();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Business\Validator\MerchantCombinedProductValidatorInterface
-     */
     public function createMerchantCombinedProductValidator(): MerchantCombinedProductValidatorInterface
     {
         return new MerchantCombinedProductValidator();
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Business\Expander\MerchantCombinedProductRequestExpanderInterface
-     */
     public function createMerchantCombinedProductRequestExpander(): MerchantCombinedProductRequestExpanderInterface
     {
         return new MerchantCombinedProductRequestExpander(
@@ -506,9 +380,6 @@ class MerchantProductDataImportBusinessFactory extends DataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Business\Expander\PossibleCsvHeaderExpanderInterface
-     */
     public function createPossibleCsvHeaderExpander(): PossibleCsvHeaderExpanderInterface
     {
         return new PossibleCsvHeaderExpander(
@@ -522,49 +393,31 @@ class MerchantProductDataImportBusinessFactory extends DataImportBusinessFactory
         );
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToLocaleFacadeInterface
-     */
     public function getLocaleFacade(): MerchantProductDataImportToLocaleFacadeInterface
     {
         return $this->getProvidedDependency(MerchantProductDataImportDependencyProvider::FACADE_LOCALE);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToMerchantFacadeInterface
-     */
     public function getMerchantFacade(): MerchantProductDataImportToMerchantFacadeInterface
     {
         return $this->getProvidedDependency(MerchantProductDataImportDependencyProvider::FACADE_MERCHANT);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToMerchantStockFacadeInterface
-     */
     public function getMerchantStockFacade(): MerchantProductDataImportToMerchantStockFacadeInterface
     {
         return $this->getProvidedDependency(MerchantProductDataImportDependencyProvider::FACADE_MERCHANT_STOCK);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToStoreFacadeInterface
-     */
     public function getStoreFacade(): MerchantProductDataImportToStoreFacadeInterface
     {
         return $this->getProvidedDependency(MerchantProductDataImportDependencyProvider::FACADE_STORE);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToCurrencyFacadeInterface
-     */
     public function getCurrencyFacade(): MerchantProductDataImportToCurrencyFacadeInterface
     {
         return $this->getProvidedDependency(MerchantProductDataImportDependencyProvider::FACADE_CURRENCY);
     }
 
-    /**
-     * @return \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToProductAttributeFacadeInterface
-     */
     public function getProductAttributeFacade(): MerchantProductDataImportToProductAttributeFacadeInterface
     {
         return $this->getProvidedDependency(MerchantProductDataImportDependencyProvider::FACADE_PRODUCT_ATTRIBUTE);

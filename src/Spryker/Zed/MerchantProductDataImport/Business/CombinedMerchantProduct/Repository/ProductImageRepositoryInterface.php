@@ -15,28 +15,12 @@ use Orm\Zed\ProductImage\Persistence\SpyProductImageSetToProductImage;
 
 interface ProductImageRepositoryInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ProductImageSetTransfer $productImageSetTransfer
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImageSet
-     */
     public function getProductImageSetEntity(
         ProductImageSetTransfer $productImageSetTransfer
     ): SpyProductImageSet;
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductImageTransfer $productImageTransfer
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImage
-     */
     public function getProductImageEntity(ProductImageTransfer $productImageTransfer): SpyProductImage;
 
-    /**
-     * @param int $productImageSetId
-     * @param int $productImageId
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImageSetToProductImage
-     */
     public function getProductImageSetToProductImageRelationEntity(
         int $productImageSetId,
         int $productImageId

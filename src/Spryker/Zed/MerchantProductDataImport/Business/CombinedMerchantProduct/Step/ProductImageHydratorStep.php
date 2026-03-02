@@ -88,11 +88,6 @@ class ProductImageHydratorStep implements DataImportStepInterface
      */
     protected array $concreteProductImageKeys = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $dataSet[static::DATA_ABSTRACT_PRODUCT_IMAGE_SET_TRANSFERS] = $this->getHydratedAbstractProductImageSets($dataSet);
@@ -232,11 +227,6 @@ class ProductImageHydratorStep implements DataImportStepInterface
         return $keysMapping;
     }
 
-    /**
-     * @param string $keyPattern
-     *
-     * @return string
-     */
     protected function buildProductImageKeyRegexPattern(string $keyPattern): string
     {
         return strtr(

@@ -56,22 +56,12 @@ class ProductLocalizedAttributeExtractorStep implements DataImportStepInterface
      */
     public const KEY_IS_SEARCHABLE = 'is_searchable';
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->extractProductAbstractLocalizedAttributes($dataSet);
         $this->extractProductLocalizedAttributes($dataSet);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function extractProductLocalizedAttributes(DataSetInterface $dataSet): void
     {
         $localeNames = $this->getLocaleNames($dataSet);
@@ -84,11 +74,6 @@ class ProductLocalizedAttributeExtractorStep implements DataImportStepInterface
         $dataSet[static::KEY_LOCALIZED_PRODUCT_ATTRIBUTES] = $localizedProductAttributes;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function extractProductAbstractLocalizedAttributes(DataSetInterface $dataSet): void
     {
         $localeNames = $this->getLocaleNames($dataSet);
@@ -140,13 +125,6 @@ class ProductLocalizedAttributeExtractorStep implements DataImportStepInterface
         return $productAttributes;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param string $keyPattern
-     * @param string $localeName
-     *
-     * @return string|null
-     */
     protected function getLocalizedProductAttributeValue(
         DataSetInterface $dataSet,
         string $keyPattern,
@@ -170,12 +148,6 @@ class ProductLocalizedAttributeExtractorStep implements DataImportStepInterface
         return $localeNames;
     }
 
-    /**
-     * @param string $dataSetKeyPattern
-     * @param string $localeName
-     *
-     * @return string
-     */
     protected function buildLocalizedKey(string $dataSetKeyPattern, string $localeName): string
     {
         return strtr(

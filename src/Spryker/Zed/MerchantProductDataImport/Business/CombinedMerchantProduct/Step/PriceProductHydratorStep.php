@@ -64,19 +64,11 @@ class PriceProductHydratorStep implements DataImportStepInterface
      */
     protected static array $pricesColumnKeys = [];
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository
-     */
     public function __construct(
         protected readonly MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository
     ) {
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->isAssignedProductTypeSupported($dataSet)) {
@@ -210,14 +202,6 @@ class PriceProductHydratorStep implements DataImportStepInterface
         return static::$pricesColumnKeys;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     * @param string $storeName
-     * @param string $currencyCode
-     *
-     * @return void
-     */
     protected function cacheRelevantKeysWithPriceProductPrototype(
         DataSetInterface $dataSet,
         PriceProductTransfer $priceProductTransfer,
@@ -239,11 +223,6 @@ class PriceProductHydratorStep implements DataImportStepInterface
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     *
-     * @return string
-     */
     protected function generatePriceProductIdentifier(PriceProductTransfer $priceProductTransfer): string
     {
         return sprintf(
@@ -255,14 +234,6 @@ class PriceProductHydratorStep implements DataImportStepInterface
         );
     }
 
-    /**
-     * @param string $priceTypeName
-     * @param int $idPriceType
-     * @param int $idStore
-     * @param int $idCurrency
-     *
-     * @return \Generated\Shared\Transfer\PriceProductTransfer
-     */
     protected function createPriceProductTransfer(
         string $priceTypeName,
         int $idPriceType,
@@ -279,24 +250,11 @@ class PriceProductHydratorStep implements DataImportStepInterface
             );
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     *
-     * @return \Generated\Shared\Transfer\PriceProductTransfer
-     */
     protected function clonePriceProductTransfer(PriceProductTransfer $priceProductTransfer): PriceProductTransfer
     {
         return (new PriceProductTransfer())->fromArray($priceProductTransfer->toArray(), true);
     }
 
-    /**
-     * @param string $keyPattern
-     * @param string $store
-     * @param string $priceType
-     * @param string $currency
-     *
-     * @return string
-     */
     protected function formatPriceKeyByPattern(
         string $keyPattern,
         string $store,

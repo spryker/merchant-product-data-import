@@ -25,11 +25,6 @@ class AddMerchantStockStep implements DataImportStepInterface
      */
     protected array $resolved = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $dataSet[static::KEY_MERCHANT_STOCKS] = $this->getMerchantStocks($dataSet);
@@ -64,11 +59,6 @@ class AddMerchantStockStep implements DataImportStepInterface
         return $this->resolved;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return int
-     */
     protected function getMerchantId(DataSetInterface $dataSet): int
     {
         return $dataSet[AddMerchantIdKeyStep::KEY_ID_MERCHANT];

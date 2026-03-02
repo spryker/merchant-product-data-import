@@ -21,11 +21,6 @@ class LocalizedUrlExtractorStep implements DataImportStepInterface
      */
     public const KEY_LOCALIZED_URLS = 'LOCALIZED_URLS';
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $localizedUrls = [];
@@ -56,12 +51,6 @@ class LocalizedUrlExtractorStep implements DataImportStepInterface
         return $localeNames;
     }
 
-    /**
-     * @param string $dataSetKeyPattern
-     * @param string $localeName
-     *
-     * @return string
-     */
     protected function buildLocalizedKey(string $dataSetKeyPattern, string $localeName): string
     {
         return strtr(

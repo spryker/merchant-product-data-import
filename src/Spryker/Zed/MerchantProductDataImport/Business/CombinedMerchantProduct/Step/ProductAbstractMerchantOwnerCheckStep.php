@@ -19,18 +19,10 @@ use Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repos
 
 class ProductAbstractMerchantOwnerCheckStep implements DataImportStepInterface
 {
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $productRepository
-     */
     public function __construct(protected MerchantCombinedProductRepositoryInterface $productRepository)
     {
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->checkProductAbstractOwnedByMerchant($dataSet);

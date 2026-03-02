@@ -66,18 +66,10 @@ class MerchantCombinedProductConcreteHydratorStep implements DataImportStepInter
      */
     protected static array $isProductColumnBuffer = [];
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $productRepository
-     */
     public function __construct(protected MerchantCombinedProductRepositoryInterface $productRepository)
     {
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->isAssignedProductTypeSupported($dataSet)) {
@@ -88,11 +80,6 @@ class MerchantCombinedProductConcreteHydratorStep implements DataImportStepInter
         $this->importProductLocalizedAttributes($dataSet);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function importProduct(DataSetInterface $dataSet): void
     {
         $productEntityTransfer = (new SpyProductEntityTransfer())
@@ -173,22 +160,11 @@ class MerchantCombinedProductConcreteHydratorStep implements DataImportStepInter
         $dataSet[static::DATA_PRODUCT_LOCALIZED_ATTRIBUTE_TRANSFER] = $localizedAttributeTransfer;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param string $localeName
-     *
-     * @return int
-     */
     protected function getLocaleIdByName(DataSetInterface $dataSet, string $localeName): int
     {
         return $dataSet[AddLocalesStep::KEY_LOCALES][$localeName];
     }
 
-    /**
-     * @param string $columnName
-     *
-     * @return bool
-     */
     protected function isProductColumn(string $columnName): bool
     {
         if (isset(static::$isProductColumnBuffer[$columnName])) {

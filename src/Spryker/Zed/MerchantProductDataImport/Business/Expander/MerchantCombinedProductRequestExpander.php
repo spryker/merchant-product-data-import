@@ -12,18 +12,10 @@ use Spryker\Zed\MerchantProductDataImport\MerchantProductDataImportConfig;
 
 class MerchantCombinedProductRequestExpander implements MerchantCombinedProductRequestExpanderInterface
 {
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\MerchantProductDataImportConfig $merchantProductDataImportConfig
-     */
     public function __construct(protected MerchantProductDataImportConfig $merchantProductDataImportConfig)
     {
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
-     *
-     * @return \Generated\Shared\Transfer\DataImportMerchantFileCollectionRequestTransfer
-     */
     public function expand(
         DataImportMerchantFileCollectionRequestTransfer $dataImportMerchantFileCollectionRequestTransfer
     ): DataImportMerchantFileCollectionRequestTransfer {

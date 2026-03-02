@@ -21,15 +21,6 @@ use Spryker\Zed\MerchantProductDataImport\MerchantProductDataImportConfig;
 
 class PossibleCsvHeaderExpander implements PossibleCsvHeaderExpanderInterface
 {
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\MerchantProductDataImportConfig $merchantProductDataImportConfig
-     * @param \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToLocaleFacadeInterface $localeFacade
-     * @param \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToMerchantFacadeInterface $merchantFacade
-     * @param \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToMerchantStockFacadeInterface $merchantStockFacade
-     * @param \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToStoreFacadeInterface $storeFacade
-     * @param \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToCurrencyFacadeInterface $currencyFacade
-     * @param \Spryker\Zed\MerchantProductDataImport\Dependency\Facade\MerchantProductDataImportToProductAttributeFacadeInterface $productAttributeFacade
-     */
     public function __construct(
         protected MerchantProductDataImportConfig $merchantProductDataImportConfig,
         protected MerchantProductDataImportToLocaleFacadeInterface $localeFacade,

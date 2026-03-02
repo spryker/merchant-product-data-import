@@ -28,11 +28,6 @@ class ProductImageRepository implements ProductImageRepositoryInterface
      */
     protected array $resolvedProductImageSetToProductImageRelations = [];
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductImageSetTransfer $productImageSetTransfer
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImageSet
-     */
     public function getProductImageSetEntity(
         ProductImageSetTransfer $productImageSetTransfer
     ): SpyProductImageSet {
@@ -56,11 +51,6 @@ class ProductImageRepository implements ProductImageRepositoryInterface
         return $this->resolvedProductImageSets[$key];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductImageTransfer $productImageTransfer
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImage
-     */
     public function getProductImageEntity(ProductImageTransfer $productImageTransfer): SpyProductImage
     {
         $spyProductImage = new SpyProductImage();
@@ -69,12 +59,6 @@ class ProductImageRepository implements ProductImageRepositoryInterface
         return $spyProductImage;
     }
 
-    /**
-     * @param int $productImageSetId
-     * @param int $productImageId
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImageSetToProductImage
-     */
     public function getProductImageSetToProductImageRelationEntity(
         int $productImageSetId,
         int $productImageId
@@ -88,11 +72,6 @@ class ProductImageRepository implements ProductImageRepositoryInterface
         return $this->resolvedProductImageSetToProductImageRelations[$key];
     }
 
-    /**
-     * @param string $productImageKey
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImage
-     */
     protected function getProductImage(string $productImageKey): SpyProductImage
     {
         $productImageEntity = SpyProductImageQuery::create()
@@ -106,12 +85,6 @@ class ProductImageRepository implements ProductImageRepositoryInterface
         return new SpyProductImage();
     }
 
-    /**
-     * @param int $productImageSetId
-     * @param int $productImageId
-     *
-     * @return string
-     */
     protected function buildProductImageSetToProductImageRelationKey(
         int $productImageSetId,
         int $productImageId
@@ -119,12 +92,6 @@ class ProductImageRepository implements ProductImageRepositoryInterface
         return sprintf('%d:%d', $productImageSetId, $productImageId);
     }
 
-    /**
-     * @param int $productImageSetId
-     * @param int $productImageId
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImageSetToProductImage
-     */
     protected function getProductImageSetToProductImageRelation(
         int $productImageSetId,
         int $productImageId
@@ -135,14 +102,6 @@ class ProductImageRepository implements ProductImageRepositoryInterface
             ->findOneOrCreate();
     }
 
-    /**
-     * @param string $name
-     * @param int|null $localeId
-     * @param int|null $productAbstractId
-     * @param int|null $productConcreteId
-     *
-     * @return string
-     */
     protected function buildProductImageSetKey(
         string $name,
         ?int $localeId,
@@ -158,15 +117,6 @@ class ProductImageRepository implements ProductImageRepositoryInterface
         );
     }
 
-    /**
-     * @param string $name
-     * @param int|null $localeId
-     * @param int|null $productAbstractId
-     * @param int|null $productConcreteId
-     * @param string|null $productImageSetKey
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImageSet
-     */
     protected function getProductImageSet(
         string $name,
         ?int $localeId,

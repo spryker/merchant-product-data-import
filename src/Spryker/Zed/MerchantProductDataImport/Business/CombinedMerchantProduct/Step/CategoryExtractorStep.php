@@ -41,11 +41,6 @@ class CategoryExtractorStep implements DataImportStepInterface
      */
     protected const DEFAULT_CATEGORY_ORDER = 0;
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $categoriesToOrderMap = $this->buildCategoryToOrderMap($dataSet);

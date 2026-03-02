@@ -24,9 +24,6 @@ class DefineIsNewProductStep implements DataImportStepInterface
      */
     public const DATA_KEY_IS_NEW_PRODUCT = 'DATA_IS_NEW_PRODUCT';
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository
-     */
     public function __construct(protected MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository)
     {
     }
@@ -40,11 +37,6 @@ class DefineIsNewProductStep implements DataImportStepInterface
         $this->defineIsNewProduct($dataSet);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function defineIsNewProductAbstract(DataSetInterface $dataSet): void
     {
         $abstractSku = $dataSet[MerchantCombinedProductDataSetInterface::KEY_ABSTRACT_SKU];
@@ -53,11 +45,6 @@ class DefineIsNewProductStep implements DataImportStepInterface
         $dataSet[static::DATA_KEY_IS_NEW_PRODUCT_ABSTRACT] = $idProductAbstract === null;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function defineIsNewProduct(DataSetInterface $dataSet): void
     {
         if (

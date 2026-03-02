@@ -186,9 +186,6 @@ class MerchantProductDataImportConfig extends DataImportConfig
         return static::POSSIBLE_CSV_IMAGE_HEADERS;
     }
 
-    /**
-     * @return string
-     */
     protected function getModuleRoot(): string
     {
         $moduleRoot = realpath(

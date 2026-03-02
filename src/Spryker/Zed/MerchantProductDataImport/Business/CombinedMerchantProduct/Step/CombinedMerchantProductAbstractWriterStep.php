@@ -43,19 +43,11 @@ class CombinedMerchantProductAbstractWriterStep extends PublishAwareStep impleme
         MerchantCombinedProductDataSetInterface::KEY_ABSTRACT_SKU,
     ];
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository
-     */
     public function __construct(
         protected readonly MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository
     ) {
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->isAssignedProductTypeSupported($dataSet)) {
@@ -65,11 +57,6 @@ class CombinedMerchantProductAbstractWriterStep extends PublishAwareStep impleme
         $this->saveMerchantProductAbstract($dataSet);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function saveMerchantProductAbstract(DataSetInterface $dataSet): void
     {
         $idMerchant = $this->getMerchantId($dataSet);
@@ -85,11 +72,6 @@ class CombinedMerchantProductAbstractWriterStep extends PublishAwareStep impleme
         $this->addPublishEvents(static::EVENT_MERCHANT_PRODUCT_ABSTRACT_PUBLISH, $merchantProductAbstractEntity->getIdMerchantProductAbstract());
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return int
-     */
     protected function getProductAbstractId(DataSetInterface $dataSet): int
     {
         $abstractSku = $dataSet[MerchantCombinedProductDataSetInterface::KEY_ABSTRACT_SKU];
@@ -97,19 +79,11 @@ class CombinedMerchantProductAbstractWriterStep extends PublishAwareStep impleme
         return $this->merchantCombinedProductRepository->getIdProductAbstractByAbstractSku($abstractSku);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return int
-     */
     protected function getMerchantId(DataSetInterface $dataSet): int
     {
         return $dataSet[AddMerchantIdKeyStep::KEY_ID_MERCHANT];
     }
 
-    /**
-     * @return \Orm\Zed\MerchantProduct\Persistence\SpyMerchantProductAbstractQuery
-     */
     protected function createMerchantProductAbstractQuery(): SpyMerchantProductAbstractQuery
     {
         return SpyMerchantProductAbstractQuery::create();

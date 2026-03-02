@@ -86,9 +86,6 @@ class MerchantCombinedProductPossibleCsvHeaderExpanderPluginTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotExpandHeadersForNonMerchantCombinedProductImporterTypes(): void
     {
         // Arrange
@@ -107,9 +104,6 @@ class MerchantCombinedProductPossibleCsvHeaderExpanderPluginTest extends Unit
         $this->assertEmpty($possibleCsvHeaders['merchant-product']);
     }
 
-    /**
-     * @return void
-     */
     public function testShouldThrowExceptionWhenMerchantReferenceNotSet(): void
     {
         // Assert
@@ -121,9 +115,6 @@ class MerchantCombinedProductPossibleCsvHeaderExpanderPluginTest extends Unit
             ->expand([static::IMPORT_TYPE_MERCHANT_COMBINED_PRODUCT => []], new MerchantTransfer());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldNotExpandForUndefinedMerchant(): void
     {
         // Act
@@ -283,33 +274,21 @@ class MerchantCombinedProductPossibleCsvHeaderExpanderPluginTest extends Unit
         return array_unique($currencyCodes);
     }
 
-    /**
-     * @return \Spryker\Zed\Locale\Business\LocaleFacadeInterface
-     */
     protected function getLocaleFacade(): LocaleFacadeInterface
     {
         return $this->tester->getLocator()->locale()->facade();
     }
 
-    /**
-     * @return \Spryker\Zed\ProductAttribute\Business\ProductAttributeFacadeInterface
-     */
     protected function getProductAttributeFacade(): ProductAttributeFacadeInterface
     {
         return $this->tester->getLocator()->productAttribute()->facade();
     }
 
-    /**
-     * @return \Spryker\Zed\Store\Business\StoreFacadeInterface
-     */
     protected function getStoreFacade(): StoreFacadeInterface
     {
         return $this->tester->getLocator()->store()->facade();
     }
 
-    /**
-     * @return \Spryker\Zed\Currency\Business\CurrencyFacadeInterface
-     */
     protected function getCurrencyFacade(): CurrencyFacadeInterface
     {
         return $this->tester->getLocator()->currency()->facade();

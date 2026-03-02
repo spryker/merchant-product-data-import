@@ -14,11 +14,6 @@ use Spryker\Zed\DataImport\Business\Exception\DataImportException;
 
 class MerchantCombinedProductException extends DataImportException
 {
-    /**
-     * @param \Generated\Shared\Transfer\ErrorTransfer $errorTransfer
-     *
-     * @return self
-     */
     public static function createWithError(ErrorTransfer $errorTransfer): self
     {
         $dataImportException = new self($errorTransfer->getMessageOrFail());

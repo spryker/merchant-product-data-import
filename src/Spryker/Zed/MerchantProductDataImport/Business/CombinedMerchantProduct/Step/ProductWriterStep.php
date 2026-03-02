@@ -32,16 +32,10 @@ class ProductWriterStep extends PublishAwareStep implements DataImportStepInterf
 {
     use AssignedProductTypeSupportTrait;
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $productRepository
-     */
     public function __construct(protected MerchantCombinedProductRepositoryInterface $productRepository)
     {
     }
 
-    /**
-     * @inheritDoc
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->isAssignedProductTypeSupported($dataSet)) {
@@ -55,11 +49,6 @@ class ProductWriterStep extends PublishAwareStep implements DataImportStepInterf
         $this->createOrUpdateProductConcreteLocalizedAttributesEntities($dataSet, $spyProductEntity->getIdProduct());
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return \Orm\Zed\Product\Persistence\SpyProduct
-     */
     protected function createOrUpdateProductConcrete(DataSetInterface $dataSet): SpyProduct
     {
         $idAbstract = $this->productRepository
@@ -89,12 +78,6 @@ class ProductWriterStep extends PublishAwareStep implements DataImportStepInterf
         return $productConcreteEntity;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param int $idProduct
-     *
-     * @return void
-     */
     protected function createOrUpdateProductConcreteLocalizedAttributesEntities(
         DataSetInterface $dataSet,
         int $idProduct
@@ -119,12 +102,6 @@ class ProductWriterStep extends PublishAwareStep implements DataImportStepInterf
         }
     }
 
-    /**
-     * @param int $idProduct
-     * @param \Generated\Shared\Transfer\SpyProductSearchEntityTransfer $productSearchEntityTransfer
-     *
-     * @return void
-     */
     protected function createOrUpdateProductConcreteSearchEntities(
         int $idProduct,
         SpyProductSearchEntityTransfer $productSearchEntityTransfer
@@ -150,13 +127,6 @@ class ProductWriterStep extends PublishAwareStep implements DataImportStepInterf
         DataImporterPublisher::addEvent($eventEntityTransfer->getEventOrFail(), $eventEntityTransfer->getIdOrFail(), $eventEntityTransfer);
     }
 
-    /**
-     * @param \Orm\Zed\ProductSearch\Persistence\SpyProductSearch $productSearchEntity
-     * @param bool $isNewProductSearchEntity
-     * @param \Generated\Shared\Transfer\EventEntityTransfer $eventEntityTransfer
-     *
-     * @return \Generated\Shared\Transfer\EventEntityTransfer
-     */
     protected function mapProductSearchEntityToEventEntityTransfer(
         SpyProductSearch $productSearchEntity,
         bool $isNewProductSearchEntity,
@@ -189,11 +159,6 @@ class ProductWriterStep extends PublishAwareStep implements DataImportStepInterf
         return $dataSet[MerchantCombinedProductConcreteHydratorStep::DATA_PRODUCT_LOCALIZED_ATTRIBUTE_TRANSFER] ?? [];
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return \Generated\Shared\Transfer\SpyProductEntityTransfer
-     */
     protected function getProductConcreteTransfer(DataSetInterface $dataSet): SpyProductEntityTransfer
     {
         return $dataSet[MerchantCombinedProductConcreteHydratorStep::DATA_PRODUCT_CONCRETE_TRANSFER];

@@ -21,11 +21,6 @@ trait AssignedProductTypeSupportTrait
         return [];
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return bool
-     */
     protected function isAssignedProductTypeSupported(DataSetInterface $dataSet): bool
     {
         return in_array(
@@ -35,11 +30,6 @@ trait AssignedProductTypeSupportTrait
         );
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return bool
-     */
     protected function isProductAbstractSupported(DataSetInterface $dataSet): bool
     {
         return in_array(
@@ -52,11 +42,6 @@ trait AssignedProductTypeSupportTrait
         );
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return bool
-     */
     protected function isProductConcreteSupported(DataSetInterface $dataSet): bool
     {
         return in_array(

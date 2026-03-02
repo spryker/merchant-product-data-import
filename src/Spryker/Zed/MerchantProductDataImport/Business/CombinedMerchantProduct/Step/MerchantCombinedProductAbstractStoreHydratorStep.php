@@ -34,11 +34,6 @@ class MerchantCombinedProductAbstractStoreHydratorStep implements DataImportStep
      */
     public const DATA_PRODUCT_ABSTRACT_STORE_ENTITY_TRANSFERS = 'DATA_PRODUCT_ABSTRACT_STORE_ENTITY_TRANSFERS';
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->isAssignedProductTypeSupported($dataSet)) {

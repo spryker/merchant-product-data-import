@@ -50,16 +50,10 @@ class ProductAbstractWriterStep extends PublishAwareStep implements DataImportSt
      */
     protected static array $isProductAbstractColumnExists;
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository
-     */
     public function __construct(protected MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository)
     {
     }
 
-    /**
-     * @inheritDoc
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->isAssignedProductTypeSupported($dataSet)) {
@@ -77,11 +71,6 @@ class ProductAbstractWriterStep extends PublishAwareStep implements DataImportSt
         DataImporterPublisher::addEvent(ProductEvents::PRODUCT_ABSTRACT_PUBLISH, $productAbstractEntity->getIdProductAbstract());
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return \Orm\Zed\Product\Persistence\SpyProductAbstract
-     */
     protected function createOrUpdateProductAbstract(DataSetInterface $dataSet): SpyProductAbstract
     {
         $productAbstractEntityTransfer = $this->getProductAbstractTransfer($dataSet);
@@ -105,12 +94,6 @@ class ProductAbstractWriterStep extends PublishAwareStep implements DataImportSt
         return $productAbstractEntity;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param int $idProductAbstract
-     *
-     * @return void
-     */
     protected function createOrUpdateProductAbstractLocalizedAbstract(
         DataSetInterface $dataSet,
         int $idProductAbstract
@@ -137,12 +120,6 @@ class ProductAbstractWriterStep extends PublishAwareStep implements DataImportSt
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param int $idProductAbstract
-     *
-     * @return void
-     */
     protected function createOrUpdateProductCategories(DataSetInterface $dataSet, int $idProductAbstract): void
     {
         $productCategoryTransfers = $this->getProductCategoryTransfers($dataSet);
@@ -168,12 +145,6 @@ class ProductAbstractWriterStep extends PublishAwareStep implements DataImportSt
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param int $idProductAbstract
-     *
-     * @return void
-     */
     protected function createOrUpdateProductUrls(DataSetInterface $dataSet, int $idProductAbstract): void
     {
         $productUrlTransfers = $this->getProductUrlTransfers($dataSet);
@@ -226,11 +197,6 @@ class ProductAbstractWriterStep extends PublishAwareStep implements DataImportSt
         }
     }
 
-    /**
-     * @param string $abstractProductUrl
-     *
-     * @return void
-     */
     protected function cleanupRedirectUrls(string $abstractProductUrl): void
     {
         SpyUrlQuery::create()
@@ -239,11 +205,6 @@ class ProductAbstractWriterStep extends PublishAwareStep implements DataImportSt
             ->delete();
     }
 
-    /**
-     * @param string $columnName
-     *
-     * @return bool
-     */
     protected function productAbstractColumnExists(string $columnName): bool
     {
         if (isset(static::$isProductAbstractColumnExists[$columnName])) {
@@ -255,11 +216,6 @@ class ProductAbstractWriterStep extends PublishAwareStep implements DataImportSt
         return $isColumnExists;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return \Generated\Shared\Transfer\SpyProductAbstractEntityTransfer
-     */
     protected function getProductAbstractTransfer(DataSetInterface $dataSet): SpyProductAbstractEntityTransfer
     {
         return $dataSet[MerchantCombinedProductAbstractHydratorStep::DATA_PRODUCT_ABSTRACT_TRANSFER];

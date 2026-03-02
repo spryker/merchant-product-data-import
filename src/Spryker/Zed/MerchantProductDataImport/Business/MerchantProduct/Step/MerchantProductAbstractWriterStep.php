@@ -38,11 +38,6 @@ class MerchantProductAbstractWriterStep extends PublishAwareStep implements Data
         MerchantProductDataSetInterface::FK_PRODUCT_ABSTRACT,
     ];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->validateDataSet($dataSet);
@@ -76,9 +71,6 @@ class MerchantProductAbstractWriterStep extends PublishAwareStep implements Data
         }
     }
 
-    /**
-     * @return \Orm\Zed\MerchantProduct\Persistence\SpyMerchantProductAbstractQuery
-     */
     protected function createMerchantProductAbstractPropelQuery(): SpyMerchantProductAbstractQuery
     {
         return SpyMerchantProductAbstractQuery::create();

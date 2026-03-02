@@ -23,18 +23,10 @@ class ProductAbstractStoreWriterStep implements DataImportStepInterface
 {
     use AssignedProductTypeSupportTrait;
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository
-     */
     public function __construct(protected MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository)
     {
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->isAssignedProductTypeSupported($dataSet)) {
@@ -48,11 +40,6 @@ class ProductAbstractStoreWriterStep implements DataImportStepInterface
         $this->createOrUpdateProductAbstractStore($dataSet);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function createOrUpdateProductAbstractStore(DataSetInterface $dataSet): void
     {
         $productAbstractStoreTransfers = $this->getProductAbstractStoreTransfers($dataSet);
@@ -97,12 +84,6 @@ class ProductAbstractStoreWriterStep implements DataImportStepInterface
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param string $storeName
-     *
-     * @return int
-     */
     protected function getIdStoreByName(DataSetInterface $dataSet, string $storeName): int
     {
         return $dataSet[AddStoresStep::KEY_STORES][$storeName];

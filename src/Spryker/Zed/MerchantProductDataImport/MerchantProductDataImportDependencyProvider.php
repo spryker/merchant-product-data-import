@@ -56,11 +56,6 @@ class MerchantProductDataImportDependencyProvider extends DataImportDependencyPr
      */
     public const FACADE_STOCK = 'FACADE_STOCK';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = parent::provideBusinessLayerDependencies($container);
@@ -75,11 +70,6 @@ class MerchantProductDataImportDependencyProvider extends DataImportDependencyPr
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addLocaleFacade(Container $container): Container
     {
         $container->set(static::FACADE_LOCALE, function (Container $container) {
@@ -89,11 +79,6 @@ class MerchantProductDataImportDependencyProvider extends DataImportDependencyPr
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantFacade(Container $container): Container
     {
         $container->set(static::FACADE_MERCHANT, function (Container $container) {
@@ -103,11 +88,6 @@ class MerchantProductDataImportDependencyProvider extends DataImportDependencyPr
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addMerchantStockFacade(Container $container): Container
     {
         $container->set(static::FACADE_MERCHANT_STOCK, function (Container $container) {
@@ -117,11 +97,6 @@ class MerchantProductDataImportDependencyProvider extends DataImportDependencyPr
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addStoreFacade(Container $container): Container
     {
         $container->set(static::FACADE_STORE, function (Container $container) {
@@ -131,11 +106,6 @@ class MerchantProductDataImportDependencyProvider extends DataImportDependencyPr
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addCurrencyFacade(Container $container): Container
     {
         $container->set(static::FACADE_CURRENCY, function (Container $container) {
@@ -145,11 +115,6 @@ class MerchantProductDataImportDependencyProvider extends DataImportDependencyPr
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductAttributeFacade(Container $container): Container
     {
         $container->set(static::FACADE_PRODUCT_ATTRIBUTE, function (Container $container) {

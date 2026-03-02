@@ -40,11 +40,6 @@ class AssertRequiredProductDataStep implements DataImportStepInterface
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return string|null
-     */
     protected function getProductSku(DataSetInterface $dataSet): ?string
     {
         return $dataSet[MerchantCombinedProductDataSetInterface::KEY_CONCRETE_SKU] ?? null;

@@ -28,20 +28,12 @@ class MerchantCombinedProductUniqueCheckStep implements DataImportStepInterface
      */
     protected $skuProductAbstractList = [];
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $productRepository
-     */
     public function __construct(
         protected MerchantCombinedProductRepositoryInterface $productRepository
     ) {
         $this->skuProductConcreteList = array_flip($productRepository->getSkuProductConcreteList());
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->checkSkuProductAlreadyExists($dataSet);

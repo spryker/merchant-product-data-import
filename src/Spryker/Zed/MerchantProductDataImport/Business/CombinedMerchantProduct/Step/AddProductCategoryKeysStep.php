@@ -25,11 +25,6 @@ class AddProductCategoryKeysStep implements DataImportStepInterface
      */
     protected array $categoryKeys = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->categoryKeys) {

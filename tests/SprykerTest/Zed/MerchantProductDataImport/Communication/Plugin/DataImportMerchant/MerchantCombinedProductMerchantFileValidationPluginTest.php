@@ -31,9 +31,6 @@ class MerchantCombinedProductMerchantFileValidationPluginTest extends Unit
      */
     protected MerchantProductDataImportCommunicationTester $tester;
 
-    /**
-     * @return void
-     */
     public function testShouldNotReturnErrorWhenRequiredHeadersArePresent(): void
     {
         // Arrange
@@ -48,9 +45,6 @@ class MerchantCombinedProductMerchantFileValidationPluginTest extends Unit
         $this->assertEmpty($dataImportMerchantFileCollectionResponseTransfer->getErrors());
     }
 
-    /**
-     * @return void
-     */
     public function testShouldReturnErrorWhenRequiredHeadersAreMissing(): void
     {
         $dataImportMerchantFileTransfer1 = $this->tester->createDataImportMerchantFileTransfer(

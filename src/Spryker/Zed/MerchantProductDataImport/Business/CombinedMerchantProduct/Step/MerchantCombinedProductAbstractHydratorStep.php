@@ -61,18 +61,10 @@ class MerchantCombinedProductAbstractHydratorStep implements DataImportStepInter
      */
     public const KEY_PRODUCT_URL_TRANSFER = 'urlTransfer';
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $productRepository
-     */
     public function __construct(protected MerchantCombinedProductRepositoryInterface $productRepository)
     {
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->isAssignedProductTypeSupported($dataSet)) {
@@ -85,11 +77,6 @@ class MerchantCombinedProductAbstractHydratorStep implements DataImportStepInter
         $this->importProductUrls($dataSet);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function importProductAbstract(DataSetInterface $dataSet): void
     {
         $productAbstractEntityTransfer = (new SpyProductAbstractEntityTransfer())
@@ -253,23 +240,11 @@ class MerchantCombinedProductAbstractHydratorStep implements DataImportStepInter
         $dataSet[static::DATA_PRODUCT_URL_TRANSFER] = $urlsTransfer;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     * @param string $localeName
-     *
-     * @return int
-     */
     protected function getLocaleIdByName(DataSetInterface $dataSet, string $localeName): int
     {
         return $dataSet[AddLocalesStep::KEY_LOCALES][$localeName];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SpyProductAbstractEntityTransfer $productAbstractEntityTransfer
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function setTaxSetId(
         SpyProductAbstractEntityTransfer $productAbstractEntityTransfer,
         DataSetInterface $dataSet
@@ -283,12 +258,6 @@ class MerchantCombinedProductAbstractHydratorStep implements DataImportStepInter
         $productAbstractEntityTransfer->setFkTaxSet($taxSetId);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SpyProductAbstractEntityTransfer $productAbstractEntityTransfer
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function setNewFrom(
         SpyProductAbstractEntityTransfer $productAbstractEntityTransfer,
         DataSetInterface $dataSet
@@ -302,12 +271,6 @@ class MerchantCombinedProductAbstractHydratorStep implements DataImportStepInter
         $productAbstractEntityTransfer->setNewFrom($newFrom);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\SpyProductAbstractEntityTransfer $productAbstractEntityTransfer
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function setNewTo(
         SpyProductAbstractEntityTransfer $productAbstractEntityTransfer,
         DataSetInterface $dataSet
@@ -321,11 +284,6 @@ class MerchantCombinedProductAbstractHydratorStep implements DataImportStepInter
         $productAbstractEntityTransfer->setNewTo($newTo);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return bool
-     */
     protected function isNewProductAbstract(DataSetInterface $dataSet): bool
     {
         return $dataSet[DefineIsNewProductStep::DATA_KEY_IS_NEW_PRODUCT_ABSTRACT];

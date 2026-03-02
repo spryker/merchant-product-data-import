@@ -26,9 +26,6 @@ use Spryker\Zed\MerchantProductDataImport\MerchantProductDataImportConfig;
  */
 class MerchantCombinedProductDataImportPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testImportFailsWhenDataImporterConfigurationNotProvided(): void
     {
         // Arrange
@@ -42,9 +39,6 @@ class MerchantCombinedProductDataImportPluginTest extends Unit
         $merchantCombinedProductDataImportPlugin->import();
     }
 
-    /**
-     * @return void
-     */
     public function testReturnsImportType(): void
     {
         // Arrange

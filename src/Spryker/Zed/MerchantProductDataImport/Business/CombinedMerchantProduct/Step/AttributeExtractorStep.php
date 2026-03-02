@@ -72,11 +72,6 @@ class AttributeExtractorStep implements DataImportStepInterface
      */
     protected array $dataSetAbstractLocalizedAttributeKeys = [];
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $dataSet[static::KEY_ABSTRACT_DEFAULT_ATTRIBUTES] = $this->collectAttributes(
@@ -125,11 +120,6 @@ class AttributeExtractorStep implements DataImportStepInterface
         return array_filter($attributes);
     }
 
-    /**
-     * @param string $attributeValue
-     *
-     * @return bool
-     */
     protected function isMultiValueAttribute(string $attributeValue): bool
     {
         return str_contains($attributeValue, static::ATTRIBUTE_MULTI_VALUE_DATASET_DELIMITER);
@@ -309,12 +299,6 @@ class AttributeExtractorStep implements DataImportStepInterface
         return $dataSet[AddAttributeKeysStep::KEY_ATTRIBUTE_KEYS];
     }
 
-    /**
-     * @param string $pattern
-     * @param string $attributeKey
-     *
-     * @return string
-     */
     protected function formatDefaultDataSetAttributeKey(string $pattern, string $attributeKey): string
     {
         return strtr(
@@ -325,13 +309,6 @@ class AttributeExtractorStep implements DataImportStepInterface
         );
     }
 
-    /**
-     * @param string $pattern
-     * @param string $attributeKey
-     * @param string $localeName
-     *
-     * @return string
-     */
     protected function formatLocalizedDataSetAttributeKey(
         string $pattern,
         string $attributeKey,

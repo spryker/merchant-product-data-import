@@ -25,32 +25,18 @@ class ProductImageWriterStep extends PublishAwareStep implements DataImportStepI
 {
     use AssignedProductTypeSupportTrait;
 
-    /**
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository
-     * @param \Spryker\Zed\MerchantProductDataImport\Business\CombinedMerchantProduct\Repository\ProductImageRepositoryInterface $productImageRepository
-     */
     public function __construct(
         protected MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository,
         protected ProductImageRepositoryInterface $productImageRepository
     ) {
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         $this->saveAbstractProductImages($dataSet);
         $this->saveConcreteProductImages($dataSet);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function saveAbstractProductImages(DataSetInterface $dataSet): void
     {
         if (!$this->isProductAbstractSupported($dataSet)) {
@@ -69,11 +55,6 @@ class ProductImageWriterStep extends PublishAwareStep implements DataImportStepI
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     protected function saveConcreteProductImages(DataSetInterface $dataSet): void
     {
         if (!$this->isProductConcreteSupported($dataSet)) {
@@ -92,12 +73,6 @@ class ProductImageWriterStep extends PublishAwareStep implements DataImportStepI
         }
     }
 
-    /**
-     * @param \Orm\Zed\ProductImage\Persistence\SpyProductImageSet $spyProductImageSet
-     * @param \Generated\Shared\Transfer\ProductImageTransfer $productImageTransfer
-     *
-     * @return void
-     */
     protected function persistImageWithImageSetRelation(
         SpyProductImageSet $spyProductImageSet,
         ProductImageTransfer $productImageTransfer
@@ -119,11 +94,6 @@ class ProductImageWriterStep extends PublishAwareStep implements DataImportStepI
         $this->addImagePublishEvents($spyProductImageSet);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductImageSetTransfer $productImageSetTransfer
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\SpyProductImageSet
-     */
     protected function persistProductImageSet(ProductImageSetTransfer $productImageSetTransfer): SpyProductImageSet
     {
         $productImageSetEntity = $this->productImageRepository->getProductImageSetEntity($productImageSetTransfer);
@@ -137,11 +107,6 @@ class ProductImageWriterStep extends PublishAwareStep implements DataImportStepI
         return $productImageSetEntity;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ProductImageTransfer $productImageTransfer
-     *
-     * @return \Orm\Zed\ProductImage\Persistence\Base\SpyProductImage
-     */
     protected function persistProductImage(ProductImageTransfer $productImageTransfer): SpyProductImage
     {
         $spyProductImage = $this->productImageRepository->getProductImageEntity($productImageTransfer);
@@ -152,11 +117,6 @@ class ProductImageWriterStep extends PublishAwareStep implements DataImportStepI
         return $spyProductImage;
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return int
-     */
     protected function getProductAbstractId(DataSetInterface $dataSet): int
     {
         $abstractSku = $dataSet[MerchantCombinedProductDataSetInterface::KEY_ABSTRACT_SKU];
@@ -164,11 +124,6 @@ class ProductImageWriterStep extends PublishAwareStep implements DataImportStepI
         return $this->merchantCombinedProductRepository->getIdProductAbstractByAbstractSku($abstractSku);
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return int
-     */
     protected function getProductId(DataSetInterface $dataSet): int
     {
         $sku = $dataSet[MerchantCombinedProductDataSetInterface::KEY_CONCRETE_SKU];
@@ -176,11 +131,6 @@ class ProductImageWriterStep extends PublishAwareStep implements DataImportStepI
         return $this->merchantCombinedProductRepository->getIdProductBySku($sku);
     }
 
-    /**
-     * @param \Orm\Zed\ProductImage\Persistence\SpyProductImageSet $productImageSetEntity
-     *
-     * @return void
-     */
     protected function addImagePublishEvents(SpyProductImageSet $productImageSetEntity): void
     {
         if ($productImageSetEntity->getFkProductAbstract()) {

@@ -27,11 +27,6 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
 {
     use AssignedProductTypeSupportTrait;
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return void
-     */
     public function execute(DataSetInterface $dataSet): void
     {
         if (!$this->isAssignedProductTypeSupported($dataSet)) {
@@ -54,11 +49,6 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
         }
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     *
-     * @return void
-     */
     protected function savePriceProductStore(PriceProductTransfer $priceProductTransfer): void
     {
         $moneyValueTransfer = $priceProductTransfer->getMoneyValueOrFail();
@@ -76,11 +66,6 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
         $moneyValueTransfer->setIdEntity((int)$spyPriceProductStore->getIdPriceProductStore());
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     *
-     * @return void
-     */
     protected function savePriceProductDefault(PriceProductTransfer $priceProductTransfer): void
     {
         $idPriceProductStore = $priceProductTransfer->getMoneyValueOrFail()->getIdEntityOrFail();
@@ -91,11 +76,6 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
         $spyPriceProductDefault->save();
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\PriceProductTransfer $priceProductTransfer
-     *
-     * @return void
-     */
     protected function savePriceProduct(PriceProductTransfer $priceProductTransfer): void
     {
         $idPriceType = $priceProductTransfer->getFkPriceType();
@@ -138,11 +118,6 @@ class PriceProductWriterStep extends PublishAwareStep implements DataImportStepI
         }
     }
 
-    /**
-     * @param \Spryker\Zed\DataImport\Business\Model\DataSet\DataSetInterface $dataSet
-     *
-     * @return bool
-     */
     protected function isNewProductAbstract(DataSetInterface $dataSet): bool
     {
         return $dataSet[DefineIsNewProductStep::DATA_KEY_IS_NEW_PRODUCT_ABSTRACT];
