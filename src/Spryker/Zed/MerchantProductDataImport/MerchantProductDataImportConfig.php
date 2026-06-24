@@ -14,31 +14,43 @@ use Spryker\Zed\DataImport\DataImportConfig;
 class MerchantProductDataImportConfig extends DataImportConfig
 {
     /**
+     * @api
+     *
      * @var string
      */
     public const IMPORT_TYPE_MERCHANT_PRODUCT = 'merchant-product';
 
     /**
+     * @api
+     *
      * @var string
      */
     public const IMPORT_TYPE_MERCHANT_COMBINED_PRODUCT = 'merchant-combined-product';
 
     /**
+     * @api
+     *
      * @var string
      */
     public const COMBINED_MERCHANT_PRODUCT_ROW_IDENTIFIER = 'abstract_sku';
 
     /**
+     * @api
+     *
      * @var string
      */
     public const ASSIGNABLE_PRODUCT_TYPE_ABSTRACT = 'abstract';
 
     /**
+     * @api
+     *
      * @var string
      */
     public const ASSIGNABLE_PRODUCT_TYPE_CONCRETE = 'concrete';
 
     /**
+     * @api
+     *
      * @var string
      */
     public const ASSIGNABLE_PRODUCT_TYPE_BOTH = 'both';
