@@ -52,6 +52,13 @@ class MerchantCombinedProductStockWriterStep implements DataImportStepInterface
      */
     protected static array $availabilityAbstractEntitiesIndexedByAbstractSkuAndIdStore = [];
 
+    /**
+     * Loaded once per step instance (one import run). Reading it for every row and store made the import slower as the number of warehouses grew.
+     *
+     * @var array<string, array<string>>|null
+     */
+    protected ?array $storeToWarehouseMapping = null;
+
     public function __construct(
         protected MerchantCombinedProductRepositoryInterface $merchantCombinedProductRepository,
         protected MerchantProductDataImportToStoreFacadeInterface $storeFacade,
@@ -160,7 +167,11 @@ class MerchantCombinedProductStockWriterStep implements DataImportStepInterface
      */
     protected function getStoreWarehouses(string $storeName): array
     {
-        return $this->stockFacade->getStoreToWarehouseMapping()[$storeName] ?? [];
+        if ($this->storeToWarehouseMapping === null) {
+            $this->storeToWarehouseMapping = $this->stockFacade->getStoreToWarehouseMapping();
+        }
+
+        return $this->storeToWarehouseMapping[$storeName] ?? [];
     }
 
     /**
